@@ -1,4 +1,4 @@
-"""A/B test read on the Hillstrom e-mail dataset, start to finish.
+"""A/B test read on the Hillstrom email dataset, start to finish.
 
 Run from the repo root:  python src/analysis.py
 Writes results/metrics.json, results/effects.png and results/segments.png.
@@ -26,7 +26,7 @@ RESULTS_DIR = REPO_ROOT / "results"
 DATA_URL = "http://www.minethatdata.com/Kevin_Hillstrom_MineThatData_E-MailAnalytics_DataMiningChallenge_2008.03.20.csv"
 
 ALPHA, POWER, N_BOOT, SEED = 0.05, 0.80, 5000, 42
-ALPHA_PER_COMPARISON = ALPHA / 2  # two e-mails: 97.5% CIs, Holm for p-values
+ALPHA_PER_COMPARISON = ALPHA / 2  # two emails: 97.5% CIs, Holm for p-values
 EXPECTED_ROWS = 64_000
 MIN_CONVERSIONS = 30  # below this in either arm, a segment cell is flagged
 SRM_ALPHA = 0.001  # strict threshold for a sample-ratio alarm
@@ -35,9 +35,9 @@ SMD_FLAG = 0.1  # conventional "meaningful imbalance" threshold
 CONTROL_ARM, MENS_ARM, WOMENS_ARM = "No E-Mail", "Mens E-Mail", "Womens E-Mail"
 EMAIL_ARMS = (MENS_ARM, WOMENS_ARM)
 ARM_KEY = {CONTROL_ARM: "control", MENS_ARM: "mens_email", WOMENS_ARM: "womens_email"}
-ARM_LABEL = {MENS_ARM: "Mens e-mail", WOMENS_ARM: "Womens e-mail"}
+ARM_LABEL = {MENS_ARM: "Mens email", WOMENS_ARM: "Womens email"}
 RATE_METRICS = ("conversion", "visit")  # 0/1 outcomes; spend is the third, continuous metric
-COLORS = {MENS_ARM: "#0072B2", WOMENS_ARM: "#D55E00"}  # colour-blind safe, one per e-mail
+COLORS = {MENS_ARM: "#0072B2", WOMENS_ARM: "#D55E00"}  # colour-blind safe, one per email
 
 # Segments and interaction contrasts were chosen before looking at outcomes: (family, level, query).
 SEGMENTS = (
@@ -135,7 +135,7 @@ print(f"Exact duplicate rows: {len(dupes):,}, with a purchase: {duplicates['dupl
 data_block = {"rows": len(df), "nulls": n_nulls, "arm_counts": {ARM_KEY[a]: int(n) for a, n in arm_counts.items()},
               "rows_spend_positive_disagrees_with_conversion": mismatch, "duplicates": duplicates,
               "grain": "one row per customer; randomised at customer level; no customer id in the file"}
-groups = {name: arm(df, name) for name in ARM_KEY}  # control first, then the two e-mails
+groups = {name: arm(df, name) for name in ARM_KEY}  # control first, then the two emails
 control = groups[CONTROL_ARM]
 
 print("\n=== 1. Design ===")
@@ -144,7 +144,7 @@ design = {
     "primary_metric": "conversion", "secondary_metrics": ["visit", "spend"],
     "comparisons": [f"{a} vs {CONTROL_ARM}" for a in EMAIL_ARMS], "family_size": 2,
     "alpha_family": ALPHA, "alpha_per_comparison": ALPHA_PER_COMPARISON, "ci_level_per_comparison": 1 - ALPHA_PER_COMPARISON,
-    "p_value_adjustment": "Holm across the two e-mail arms, within each metric",
+    "p_value_adjustment": "Holm across the two email arms, within each metric",
     "power": POWER, "n_per_arm_used": n_per_arm, "mde": {},
 }
 for metric in RATE_METRICS:  # the control group stands in for the pre-launch baseline
@@ -164,7 +164,7 @@ smd = {}  # standardised mean difference: gap in means over the pooled SD
 for name in EMAIL_ARMS:
     t, c = pre[df["segment"] == name], pre[df["segment"] == CONTROL_ARM]
     smd[ARM_KEY[name]] = ((t.mean() - c.mean()) / np.sqrt((t.var() + c.var()) / 2)).to_dict()
-worst, worst_col, worst_arm = 0.0, None, None  # the largest gap across every column and both e-mails
+worst, worst_col, worst_arm = 0.0, None, None  # the largest gap across every column and both emails
 for a, cols in smd.items():
     for col, v in cols.items():
         if abs(v) > worst:
@@ -177,14 +177,14 @@ fairness = {
     "smd_flag_threshold": SMD_FLAG, "any_smd_above_threshold": worst > SMD_FLAG,
 }
 
-print("\n=== 3. Effects versus no e-mail ===")
+print("\n=== 3. Effects versus no email ===")
 effects = {"ci_level": 1 - ALPHA_PER_COMPARISON, "comparison_family_size": 2,
-           "family_definition": "two e-mails, within one metric"}
+           "family_definition": "two emails, within one metric"}
 for metric in RATE_METRICS:
     per_arm = {ARM_KEY[a]: compare_rate(groups[a], control, metric, ALPHA_PER_COMPARISON) for a in EMAIL_ARMS}
     for res, p_adj in zip(per_arm.values(), holm([r["p_value"] for r in per_arm.values()])):
         res["p_value_holm"] = p_adj
-        if metric == "conversion":  # incremental conversions per 10,000 e-mails sent
+        if metric == "conversion":  # incremental conversions per 10,000 emails sent
             res["incremental_conversions_per_10k_emails"] = {
                 "estimate": 10_000 * res["diff"], "ci_low": 10_000 * res["ci_low"],
                 "ci_high": 10_000 * res["ci_high"], "ci_level": res["ci_level"]}
@@ -209,7 +209,7 @@ for a in EMAIL_ARMS:
     b = res["bootstrap"]
     print(f"{'spend':>10}  {ARM_LABEL[a]:<14} ${b['diff']:+.3f} per customer [{b['ci_low']:+.3f}, {b['ci_high']:+.3f}] $, "
           f"bootstrap CI; Welch p = {res['welch']['p_value']:.2g}, Holm p = {res['p_value_welch_holm']:.2g}")
-print("Spend is revenue per e-mail sent, before any cost of sending or of goods.")
+print("Spend is revenue per email sent, before any cost of sending or of goods.")
 
 print("\n=== 4. Where the spend lift comes from (descriptive) ===")
 buyers = df[df["conversion"] == 1].groupby("segment")["spend"].agg(["count", "mean"])
@@ -269,7 +269,7 @@ for metric in RATE_METRICS:
         print(f"  {t['email']:<13} {t['contrast']:<34} difference {pp(t['difference_in_lift'])} {ci_text(t)}; "
               f"p = {t['p_value']:.3f}, Holm p = {t['p_value_holm']:.3f}")
     interactions[metric] = {"family_size": len(tests),
-                            "family_definition": "two e-mails × two contrasts, within one metric", "tests": tests}
+                            "family_definition": "two emails × two contrasts, within one metric", "tests": tests}
 segments = {
     "ci_level": 1 - ALPHA_PER_COMPARISON,
     "ci_note": "Cell CIs use the per-comparison level and are not corrected for the number of segments; "
@@ -282,7 +282,7 @@ segments = {
     "interactions": interactions,
 }
 
-print("\n=== 6. Mens e-mail vs Womens e-mail (secondary, exploratory) ===")
+print("\n=== 6. Mens email vs Womens email (secondary, exploratory) ===")
 head_to_head = {"label": "Secondary and exploratory: not part of the Holm family, no multiplicity correction",
                 "direction": f"{MENS_ARM} minus {WOMENS_ARM}", "ci_level": 1 - ALPHA}
 for metric in RATE_METRICS:
@@ -296,11 +296,11 @@ def label(value, unit):
     """Axis label text; '$' is escaped because a pair of them would render as math."""
     return f"{'+' if value >= 0 else '-'}\\${abs(value):.2f}" if unit == "$" else f"{value:+.2f}"
 
-# Chart 1: lift versus no e-mail, one panel per metric.
+# Chart 1: lift versus no email, one panel per metric.
 panels = (  # (metric, title, axis label, unit, scale)
-    ("conversion", "Conversion (primary)", "Lift vs no e-mail (percentage points)", "pp", 100),
-    ("visit", "Site visit", "Lift vs no e-mail (percentage points)", "pp", 100),
-    ("spend", "Spend per customer", "Lift vs no e-mail ($ per customer)", "$", 1),
+    ("conversion", "Conversion (primary)", "Lift vs no email (percentage points)", "pp", 100),
+    ("visit", "Site visit", "Lift vs no email (percentage points)", "pp", 100),
+    ("spend", "Spend per customer", "Lift vs no email ($ per customer)", "$", 1),
 )
 fig, axes = plt.subplots(1, 3, figsize=(13, 4.8), facecolor="white")
 for ax, (metric, title, ylabel, unit, scale) in zip(axes, panels):
@@ -322,7 +322,7 @@ for ax, (metric, title, ylabel, unit, scale) in zip(axes, panels):
     ax.set_xticks([0, 2.2], [ARM_LABEL[a] for a in EMAIL_ARMS])
     ax.set_ylabel(ylabel)
     ax.set_title(title, loc="left")
-fig.suptitle(f"Lift versus no e-mail, by metric (bars show {100 * effects['ci_level']:g}% confidence intervals)",
+fig.suptitle(f"Lift versus no email, by metric (bars show {100 * effects['ci_level']:g}% confidence intervals)",
              x=0.01, ha="left")
 fig.tight_layout()
 fig.savefig(RESULTS_DIR / "effects.png", dpi=200, bbox_inches="tight", facecolor="white")
@@ -353,9 +353,9 @@ ax.set_ylim(len(SEGMENTS) - 0.5, -0.5)  # first segment at the top
 ytick_labels = []
 for family, level, _ in SEGMENTS:
     n_control = cells[family][level]["mens_email"]["n_control"]
-    ytick_labels.append(f"{FAMILY_LABEL[family]}: {level}\n(no e-mail group n = {n_control:,})")
+    ytick_labels.append(f"{FAMILY_LABEL[family]}: {level}\n(no email group n = {n_control:,})")
 ax.set_yticks(range(len(SEGMENTS)), ytick_labels)
-ax.set_xlabel("Conversion lift vs no e-mail (percentage points)")
+ax.set_xlabel("Conversion lift vs no email (percentage points)")
 handles = [plt.Line2D([], [], marker="o", color=COLORS[a], lw=2, label=ARM_LABEL[a]) for a in EMAIL_ARMS]
 if any_flagged:
     handles.append(plt.Line2D([], [], marker="o", color="#444444", markerfacecolor="white", lw=2,

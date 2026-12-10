@@ -50,7 +50,7 @@
     "alpha_family": 0.05,
     "alpha_per_comparison": 0.025,
     "ci_level_per_comparison": 0.975,
-    "p_value_adjustment": "Holm across the two e-mail arms, within each metric",
+    "p_value_adjustment": "Holm across the two email arms, within each metric",
     "power": 0.8,
     "n_per_arm_used": 21306,
     "mde": {
@@ -111,7 +111,7 @@
   "effects": {
     "ci_level": 0.975,
     "comparison_family_size": 2,
-    "family_definition": "two e-mails, within one metric",
+    "family_definition": "two emails, within one metric",
     "conversion": {
       "mens_email": {
         "rate_t": 0.0125311,
@@ -563,7 +563,7 @@
     "interactions": {
       "conversion": {
         "family_size": 4,
-        "family_definition": "two e-mails \u00d7 two contrasts, within one metric",
+        "family_definition": "two emails \u00d7 two contrasts, within one metric",
         "tests": [
           {
             "se_difference": 0.00184914,
@@ -629,7 +629,7 @@
       },
       "visit": {
         "family_size": 4,
-        "family_definition": "two e-mails \u00d7 two contrasts, within one metric",
+        "family_definition": "two emails \u00d7 two contrasts, within one metric",
         "tests": [
           {
             "se_difference": 0.00690006,
