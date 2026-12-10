@@ -1,0 +1,725 @@
+{
+  "constants": {
+    "alpha": 0.05,
+    "alpha_per_comparison": 0.025,
+    "power": 0.8,
+    "n_boot": 5000,
+    "seed": 42,
+    "primary_metric": "conversion",
+    "arms": {
+      "control": "No E-Mail",
+      "emails": [
+        "Mens E-Mail",
+        "Womens E-Mail"
+      ]
+    },
+    "min_conversions_per_arm_in_segment": 30,
+    "srm_alarm_p": 0.001,
+    "smd_flag": 0.1,
+    "units": "rates and differences in rates are fractions (0.01 = 1 percentage point); spend in dollars"
+  },
+  "data": {
+    "rows": 64000,
+    "nulls": 0,
+    "arm_counts": {
+      "womens_email": 21387,
+      "mens_email": 21307,
+      "control": 21306
+    },
+    "rows_spend_positive_disagrees_with_conversion": 0,
+    "duplicates": {
+      "duplicate_rows": 6562,
+      "duplicate_rows_with_purchase": 0,
+      "duplicate_rows_at_minimum_history": 6530,
+      "minimum_history": 29.99,
+      "share_of_all_rows_with_minimum_history": 0.124172
+    },
+    "grain": "one row per customer; randomised at customer level; no customer id in the file"
+  },
+  "design": {
+    "primary_metric": "conversion",
+    "secondary_metrics": [
+      "visit",
+      "spend"
+    ],
+    "comparisons": [
+      "Mens E-Mail vs No E-Mail",
+      "Womens E-Mail vs No E-Mail"
+    ],
+    "family_size": 2,
+    "alpha_family": 0.05,
+    "alpha_per_comparison": 0.025,
+    "ci_level_per_comparison": 0.975,
+    "p_value_adjustment": "Holm across the two e-mail arms, within each metric",
+    "power": 0.8,
+    "n_per_arm_used": 21306,
+    "mde": {
+      "conversion": {
+        "baseline_rate": 0.00572609,
+        "mde_abs": 0.00248472,
+        "mde_relative": 0.43393
+      },
+      "visit": {
+        "baseline_rate": 0.106167,
+        "mde_abs": 0.00937764,
+        "mde_relative": 0.0883289
+      }
+    }
+  },
+  "fairness": {
+    "srm": {
+      "chi2": 0.202531,
+      "df": 2,
+      "p_value": 0.903693,
+      "alarm_threshold": 0.001,
+      "alarm": false
+    },
+    "smd": {
+      "mens_email": {
+        "recency": 0.00683153,
+        "history": 0.00761287,
+        "mens": -0.00458233,
+        "womens": 0.00758893,
+        "newbie": -0.000891895,
+        "zip_code_Rural": 0.013659,
+        "zip_code_Surburban": -0.0117434,
+        "zip_code_Urban": 0.00197223,
+        "channel_Multichannel": -0.00418154,
+        "channel_Phone": -0.00827599,
+        "channel_Web": 0.0110136
+      },
+      "womens_email": {
+        "recency": 0.00518001,
+        "history": 0.00651072,
+        "mens": -0.00863073,
+        "womens": 0.00494631,
+        "newbie": 0.0025567,
+        "zip_code_Rural": 0.00395851,
+        "zip_code_Surburban": -0.00108912,
+        "zip_code_Urban": -0.00176287,
+        "channel_Multichannel": -0.0052829,
+        "channel_Phone": 0.00862283,
+        "channel_Web": -0.00514786
+      }
+    },
+    "max_abs_smd": 0.013659,
+    "max_abs_smd_covariate": "zip_code_Rural",
+    "max_abs_smd_arm": "mens_email",
+    "smd_flag_threshold": 0.1,
+    "any_smd_above_threshold": false
+  },
+  "effects": {
+    "ci_level": 0.975,
+    "comparison_family_size": 2,
+    "family_definition": "two e-mails, within one metric",
+    "conversion": {
+      "mens_email": {
+        "rate_t": 0.0125311,
+        "rate_c": 0.00572609,
+        "diff": 0.00680501,
+        "se": 0.000920851,
+        "ci_low": 0.00475791,
+        "ci_high": 0.00891088,
+        "ci_level": 0.975,
+        "p_value": 1.52322e-13,
+        "rel_lift": 1.18842,
+        "p_value_holm": 3.04645e-13,
+        "incremental_conversions_per_10k_emails": {
+          "estimate": 68.0501,
+          "ci_low": 47.5791,
+          "ci_high": 89.1088,
+          "ci_level": 0.975
+        }
+      },
+      "womens_email": {
+        "rate_t": 0.00883714,
+        "rate_c": 0.00572609,
+        "diff": 0.00311106,
+        "se": 0.000822658,
+        "ci_low": 0.00126922,
+        "ci_high": 0.00498551,
+        "ci_level": 0.975,
+        "p_value": 0.000157105,
+        "rel_lift": 0.543313,
+        "p_value_holm": 0.000157105,
+        "incremental_conversions_per_10k_emails": {
+          "estimate": 31.1106,
+          "ci_low": 12.6922,
+          "ci_high": 49.8551,
+          "ci_level": 0.975
+        }
+      }
+    },
+    "visit": {
+      "mens_email": {
+        "rate_t": 0.182757,
+        "rate_c": 0.106167,
+        "diff": 0.0765896,
+        "se": 0.00338581,
+        "ci_low": 0.0690002,
+        "ci_high": 0.0841801,
+        "ci_level": 0.975,
+        "p_value": 5.68517e-112,
+        "rel_lift": 0.721405,
+        "p_value_holm": 1.13703e-111
+      },
+      "womens_email": {
+        "rate_t": 0.1514,
+        "rate_c": 0.106167,
+        "diff": 0.0452331,
+        "se": 0.00323439,
+        "ci_low": 0.0379837,
+        "ci_high": 0.0524854,
+        "ci_level": 0.975,
+        "p_value": 3.1824e-44,
+        "rel_lift": 0.426055,
+        "p_value_holm": 3.1824e-44
+      }
+    },
+    "spend": {
+      "mens_email": {
+        "bootstrap": {
+          "diff": 0.769827,
+          "se": 0.147889,
+          "ci_low": 0.447017,
+          "ci_high": 1.10709,
+          "ci_level": 0.975
+        },
+        "welch": {
+          "p_value": 1.16381e-07
+        },
+        "n_boot": 5000,
+        "p_value_welch_holm": 2.32763e-07,
+        "incremental_spend_per_email_sent": {
+          "diff": 0.769827,
+          "ci_low": 0.447017,
+          "ci_high": 1.10709,
+          "ci_level": 0.975
+        }
+      },
+      "womens_email": {
+        "bootstrap": {
+          "diff": 0.424412,
+          "se": 0.131219,
+          "ci_low": 0.131834,
+          "ci_high": 0.712918,
+          "ci_level": 0.975
+        },
+        "welch": {
+          "p_value": 0.0011294
+        },
+        "n_boot": 5000,
+        "p_value_welch_holm": 0.0011294,
+        "incremental_spend_per_email_sent": {
+          "diff": 0.424412,
+          "ci_low": 0.131834,
+          "ci_high": 0.712918,
+          "ci_level": 0.975
+        }
+      }
+    }
+  },
+  "spend_among_buyers": {
+    "caveat": "This conditions on a post-treatment outcome (who chose to buy), so it is a description of the spend lift, not a causal estimate.",
+    "per_arm": {
+      "control": {
+        "customers": 21306,
+        "buyers": 122,
+        "conversion_rate": 0.00572609,
+        "mean_spend_among_buyers": 114.003
+      },
+      "mens_email": {
+        "customers": 21307,
+        "buyers": 267,
+        "conversion_rate": 0.0125311,
+        "mean_spend_among_buyers": 113.527
+      },
+      "womens_email": {
+        "customers": 21387,
+        "buyers": 189,
+        "conversion_rate": 0.00883714,
+        "mean_spend_among_buyers": 121.895
+      }
+    }
+  },
+  "segments": {
+    "ci_level": 0.975,
+    "ci_note": "Cell CIs use the per-comparison level and are not corrected for the number of segments; the interaction tests below are the formal heterogeneity check.",
+    "min_conversions_per_arm": 30,
+    "interaction_family_note": "The 'both' segment (bought mens and womens last year) is reported as a cell but is in no interaction contrast because it is too small to test.",
+    "definitions": {
+      "past_purchase/mens-only": "mens == 1 and womens == 0",
+      "past_purchase/womens-only": "mens == 0 and womens == 1",
+      "past_purchase/both": "mens == 1 and womens == 1",
+      "newbie/new customer": "newbie == 1",
+      "newbie/existing customer": "newbie == 0"
+    },
+    "cells": {
+      "past_purchase": {
+        "mens-only": {
+          "mens_email": {
+            "n_email": 9558,
+            "n_control": 9638,
+            "conversions_email": 110,
+            "conversions_control": 53,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.0115087,
+              "rate_c": 0.00549907,
+              "diff": 0.00600962,
+              "se": 0.00132577,
+              "ci_low": 0.00305864,
+              "ci_high": 0.00908727,
+              "ci_level": 0.975,
+              "p_value": 5.70234e-06,
+              "rel_lift": 1.09284
+            },
+            "visit": {
+              "rate_t": 0.168968,
+              "rate_c": 0.0998132,
+              "diff": 0.0691552,
+              "se": 0.00490038,
+              "ci_low": 0.0581737,
+              "ci_high": 0.0801488,
+              "ci_level": 0.975,
+              "p_value": 7.45758e-45,
+              "rel_lift": 0.692846
+            }
+          },
+          "womens_email": {
+            "n_email": 9622,
+            "n_control": 9638,
+            "conversions_email": 59,
+            "conversions_control": 53,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.00613178,
+              "rate_c": 0.00549907,
+              "diff": 0.000632715,
+              "se": 0.0010958,
+              "ci_low": -0.0018665,
+              "ci_high": 0.00315145,
+              "ci_level": 0.975,
+              "p_value": 0.563656,
+              "rel_lift": 0.115059
+            },
+            "visit": {
+              "rate_t": 0.110892,
+              "rate_c": 0.0998132,
+              "diff": 0.0110785,
+              "se": 0.00442372,
+              "ci_low": 0.00116019,
+              "ci_high": 0.0210028,
+              "ci_level": 0.975,
+              "p_value": 0.0122791,
+              "rel_lift": 0.110992
+            }
+          }
+        },
+        "womens-only": {
+          "mens_email": {
+            "n_email": 9568,
+            "n_control": 9519,
+            "conversions_email": 104,
+            "conversions_control": 49,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.0108696,
+              "rate_c": 0.0051476,
+              "diff": 0.00572197,
+              "se": 0.00128906,
+              "ci_low": 0.002849,
+              "ci_high": 0.00871688,
+              "ci_level": 0.975,
+              "p_value": 9.3126e-06,
+              "rel_lift": 1.11158
+            },
+            "visit": {
+              "rate_t": 0.166388,
+              "rate_c": 0.0958084,
+              "diff": 0.0705796,
+              "se": 0.0048577,
+              "ci_low": 0.0596922,
+              "ci_high": 0.0814765,
+              "ci_level": 0.975,
+              "p_value": 2.84546e-47,
+              "rel_lift": 0.736674
+            }
+          },
+          "womens_email": {
+            "n_email": 9647,
+            "n_control": 9519,
+            "conversions_email": 99,
+            "conversions_control": 49,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.0102623,
+              "rate_c": 0.0051476,
+              "diff": 0.00511466,
+              "se": 0.00126129,
+              "ci_low": 0.0022962,
+              "ci_high": 0.00804124,
+              "ci_level": 0.975,
+              "p_value": 5.24432e-05,
+              "rel_lift": 0.993601
+            },
+            "visit": {
+              "rate_t": 0.169794,
+              "rate_c": 0.0958084,
+              "diff": 0.0739853,
+              "se": 0.00486958,
+              "ci_low": 0.0630694,
+              "ci_high": 0.0849068,
+              "ci_level": 0.975,
+              "p_value": 2.2293e-51,
+              "rel_lift": 0.772222
+            }
+          }
+        },
+        "both": {
+          "mens_email": {
+            "n_email": 2181,
+            "n_control": 2149,
+            "conversions_email": 53,
+            "conversions_control": 20,
+            "conversion_too_few_to_read": true,
+            "conversion": {
+              "rate_t": 0.0243008,
+              "rate_c": 0.00930665,
+              "diff": 0.0149941,
+              "se": 0.0038938,
+              "ci_low": 0.00629808,
+              "ci_high": 0.0242886,
+              "ci_level": 0.975,
+              "p_value": 0.000127232,
+              "rel_lift": 1.61112
+            },
+            "visit": {
+              "rate_t": 0.314993,
+              "rate_c": 0.180549,
+              "diff": 0.134444,
+              "se": 0.012953,
+              "ci_low": 0.105269,
+              "ci_high": 0.163317,
+              "ci_level": 0.975,
+              "p_value": 1.32786e-24,
+              "rel_lift": 0.74464
+            }
+          },
+          "womens_email": {
+            "n_email": 2118,
+            "n_control": 2149,
+            "conversions_email": 31,
+            "conversions_control": 20,
+            "conversion_too_few_to_read": true,
+            "conversion": {
+              "rate_t": 0.0146364,
+              "rate_c": 0.00930665,
+              "diff": 0.0053298,
+              "se": 0.00333163,
+              "ci_low": -0.00229561,
+              "ci_high": 0.0133069,
+              "ci_level": 0.975,
+              "p_value": 0.109192,
+              "rel_lift": 0.572686
+            },
+            "visit": {
+              "rate_t": 0.251653,
+              "rate_c": 0.180549,
+              "diff": 0.0711034,
+              "se": 0.0125603,
+              "ci_low": 0.0429006,
+              "ci_high": 0.0992039,
+              "ci_level": 0.975,
+              "p_value": 1.65478e-08,
+              "rel_lift": 0.393818
+            }
+          }
+        }
+      },
+      "newbie": {
+        "new customer": {
+          "mens_email": {
+            "n_email": 10686,
+            "n_control": 10695,
+            "conversions_email": 119,
+            "conversions_control": 40,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.0111361,
+              "rate_c": 0.00374007,
+              "diff": 0.007396,
+              "se": 0.00117427,
+              "ci_low": 0.00480491,
+              "ci_high": 0.0101461,
+              "ci_level": 0.975,
+              "p_value": 3.09664e-10,
+              "rel_lift": 1.97751
+            },
+            "visit": {
+              "rate_t": 0.154127,
+              "rate_c": 0.0788219,
+              "diff": 0.075305,
+              "se": 0.00435767,
+              "ci_low": 0.0655453,
+              "ci_high": 0.0850887,
+              "ci_level": 0.975,
+              "p_value": 4.9721e-66,
+              "rel_lift": 0.955382
+            }
+          },
+          "womens_email": {
+            "n_email": 10763,
+            "n_control": 10695,
+            "conversions_email": 97,
+            "conversions_control": 40,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.00901236,
+              "rate_c": 0.00374007,
+              "diff": 0.00527229,
+              "se": 0.00108545,
+              "ci_low": 0.00286093,
+              "ci_high": 0.00781101,
+              "ci_level": 0.975,
+              "p_value": 1.24541e-06,
+              "rel_lift": 1.40968
+            },
+            "visit": {
+              "rate_t": 0.129239,
+              "rate_c": 0.0788219,
+              "diff": 0.0504172,
+              "se": 0.0041527,
+              "ci_low": 0.0411147,
+              "ci_high": 0.0597409,
+              "ci_level": 0.975,
+              "p_value": 1.17662e-33,
+              "rel_lift": 0.639634
+            }
+          }
+        },
+        "existing customer": {
+          "mens_email": {
+            "n_email": 10621,
+            "n_control": 10611,
+            "conversions_email": 148,
+            "conversions_control": 82,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.0139347,
+              "rate_c": 0.00772783,
+              "diff": 0.00620683,
+              "se": 0.00141999,
+              "ci_low": 0.0030355,
+              "ci_high": 0.00946588,
+              "ci_level": 0.975,
+              "p_value": 1.25106e-05,
+              "rel_lift": 0.803179
+            },
+            "visit": {
+              "rate_t": 0.211562,
+              "rate_c": 0.133729,
+              "diff": 0.0778329,
+              "se": 0.00515971,
+              "ci_low": 0.0662601,
+              "ci_high": 0.089393,
+              "ci_level": 0.975,
+              "p_value": 6.98656e-51,
+              "rel_lift": 0.582019
+            }
+          },
+          "womens_email": {
+            "n_email": 10624,
+            "n_control": 10611,
+            "conversions_email": 92,
+            "conversions_control": 82,
+            "conversion_too_few_to_read": false,
+            "conversion": {
+              "rate_t": 0.00865964,
+              "rate_c": 0.00772783,
+              "diff": 0.000931809,
+              "se": 0.00123721,
+              "ci_low": -0.0018709,
+              "ci_high": 0.00375147,
+              "ci_level": 0.975,
+              "p_value": 0.451381,
+              "rel_lift": 0.120578
+            },
+            "visit": {
+              "rate_t": 0.173852,
+              "rate_c": 0.133729,
+              "diff": 0.0401225,
+              "se": 0.00494334,
+              "ci_low": 0.029039,
+              "ci_high": 0.0512036,
+              "ci_level": 0.975,
+              "p_value": 5.34518e-16,
+              "rel_lift": 0.300028
+            }
+          }
+        }
+      }
+    },
+    "interactions": {
+      "conversion": {
+        "family_size": 4,
+        "family_definition": "two e-mails \u00d7 two contrasts, within one metric",
+        "tests": [
+          {
+            "se_difference": 0.00184914,
+            "email": "mens_email",
+            "contrast": "mens-only vs womens-only",
+            "lift_a": 0.00600962,
+            "lift_b": 0.00572197,
+            "difference_in_lift": 0.000287652,
+            "z": 0.15556,
+            "p_value": 0.87638,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 1.0,
+            "ci_low": -0.00433096,
+            "ci_high": 0.00490626,
+            "ci_level": 0.9875
+          },
+          {
+            "se_difference": 0.00184263,
+            "email": "mens_email",
+            "contrast": "new customer vs existing customer",
+            "lift_a": 0.007396,
+            "lift_b": 0.00620683,
+            "difference_in_lift": 0.00118917,
+            "z": 0.645368,
+            "p_value": 0.518689,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 1.0,
+            "ci_low": -0.00341317,
+            "ci_high": 0.00579151,
+            "ci_level": 0.9875
+          },
+          {
+            "se_difference": 0.00167082,
+            "email": "womens_email",
+            "contrast": "mens-only vs womens-only",
+            "lift_a": 0.000632715,
+            "lift_b": 0.00511466,
+            "difference_in_lift": -0.00448194,
+            "z": -2.68249,
+            "p_value": 0.00730773,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 0.0292309,
+            "ci_low": -0.00865515,
+            "ci_high": -0.000308734,
+            "ci_level": 0.9875
+          },
+          {
+            "se_difference": 0.00164587,
+            "email": "womens_email",
+            "contrast": "new customer vs existing customer",
+            "lift_a": 0.00527229,
+            "lift_b": 0.000931809,
+            "difference_in_lift": 0.00434048,
+            "z": 2.63719,
+            "p_value": 0.00835951,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 0.0292309,
+            "ci_low": 0.00022958,
+            "ci_high": 0.00845139,
+            "ci_level": 0.9875
+          }
+        ]
+      },
+      "visit": {
+        "family_size": 4,
+        "family_definition": "two e-mails \u00d7 two contrasts, within one metric",
+        "tests": [
+          {
+            "se_difference": 0.00690006,
+            "email": "mens_email",
+            "contrast": "mens-only vs womens-only",
+            "lift_a": 0.0691552,
+            "lift_b": 0.0705796,
+            "difference_in_lift": -0.00142441,
+            "z": -0.206435,
+            "p_value": 0.836451,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 1.0,
+            "ci_low": -0.0186587,
+            "ci_high": 0.0158099,
+            "ci_level": 0.9875
+          },
+          {
+            "se_difference": 0.00675366,
+            "email": "mens_email",
+            "contrast": "new customer vs existing customer",
+            "lift_a": 0.075305,
+            "lift_b": 0.0778329,
+            "difference_in_lift": -0.00252784,
+            "z": -0.374291,
+            "p_value": 0.708188,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 1.0,
+            "ci_low": -0.0193965,
+            "ci_high": 0.0143408,
+            "ci_level": 0.9875
+          },
+          {
+            "se_difference": 0.00657892,
+            "email": "womens_email",
+            "contrast": "mens-only vs womens-only",
+            "lift_a": 0.0110785,
+            "lift_b": 0.0739853,
+            "difference_in_lift": -0.0629069,
+            "z": -9.56188,
+            "p_value": 1.15632e-21,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 4.62527e-21,
+            "ci_low": -0.0793391,
+            "ci_high": -0.0464747,
+            "ci_level": 0.9875
+          },
+          {
+            "se_difference": 0.00645612,
+            "email": "womens_email",
+            "contrast": "new customer vs existing customer",
+            "lift_a": 0.0504172,
+            "lift_b": 0.0401225,
+            "difference_in_lift": 0.0102947,
+            "z": 1.59456,
+            "p_value": 0.110811,
+            "involves_too_few_conversions": false,
+            "p_value_holm": 0.332433,
+            "ci_low": -0.00583083,
+            "ci_high": 0.0264202,
+            "ci_level": 0.9875
+          }
+        ]
+      }
+    }
+  },
+  "head_to_head": {
+    "label": "Secondary and exploratory: not part of the Holm family, no multiplicity correction",
+    "direction": "Mens E-Mail minus Womens E-Mail",
+    "ci_level": 0.95,
+    "conversion": {
+      "rate_t": 0.0125311,
+      "rate_c": 0.00883714,
+      "diff": 0.00369395,
+      "se": 0.000995139,
+      "ci_low": 0.00174628,
+      "ci_high": 0.00566261,
+      "ci_level": 0.95,
+      "p_value": 0.000205154,
+      "rel_lift": 0.418003
+    },
+    "visit": {
+      "rate_t": 0.182757,
+      "rate_c": 0.1514,
+      "diff": 0.0313565,
+      "se": 0.00360792,
+      "ci_low": 0.0242841,
+      "ci_high": 0.0384277,
+      "ci_level": 0.95,
+      "p_value": 3.80217e-18,
+      "rel_lift": 0.207109
+    }
+  }
+}
